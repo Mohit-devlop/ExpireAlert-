@@ -2,7 +2,8 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ShieldAlert, ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export default function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -35,20 +36,19 @@ export default function ForgotPasswordPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-navy-950 p-4">
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-electric-500 to-cyanbrand-500 text-white">
-              <ShieldAlert className="h-5 w-5" />
-            </div>
-            <span className="text-xl font-bold">ExpireAlert AI</span>
-          </Link>
-          <h1 className="text-2xl font-bold">Reset your password</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Request an email reset link or proceed with your Account Recovery Code.
-          </p>
-        </div>
+    <div className="min-h-screen flex flex-col bg-[#F4F6FA] dark:bg-navy-950">
+      <div className="civic-topbar-strip h-1.5 w-full" />
+      <div className="flex-1 flex items-center justify-center p-4">
+        <div className="w-full max-w-md space-y-6">
+          <div className="text-center space-y-2">
+            <Link href="/" className="inline-flex justify-center">
+              <BrandLogo size="lg" showSubtitle />
+            </Link>
+            <h1 className="text-2xl font-bold">Reset your password</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              Request an email reset link or proceed with your Account Recovery Code.
+            </p>
+          </div>
 
         <div className="card-surface p-6 space-y-4">
           {error && (
@@ -98,6 +98,7 @@ export default function ForgotPasswordPage() {
               Have a Recovery Code?
             </Link>
           </div>
+        </div>
         </div>
       </div>
     </div>

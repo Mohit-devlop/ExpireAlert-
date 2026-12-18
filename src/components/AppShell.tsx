@@ -24,9 +24,9 @@ import {
   Menu,
   X,
   ChevronDown,
-  ShieldAlert,
 } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
+import { BrandLogo } from "./BrandLogo";
 
 export interface SessionInfo {
   user: {
@@ -152,15 +152,9 @@ export function AppShell({
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-navy-900 text-slate-200">
-      <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
-        <Link href="/dashboard" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-electric-500 to-cyanbrand-500 text-white shadow">
-            <ShieldAlert className="h-4 w-4" />
-          </div>
-          <div>
-            <div className="text-sm font-bold tracking-tight text-white">ExpireAlert AI</div>
-            <div className="text-[10px] text-cyanbrand-400 font-medium">SMART VAULT</div>
-          </div>
+      <div className="flex items-center justify-between px-4 py-3.5 border-b border-white/10">
+        <Link href="/dashboard">
+          <BrandLogo size="sm" variant="light" showSubtitle />
         </Link>
         <button
           onClick={() => setMobileOpen(false)}
@@ -277,7 +271,8 @@ export function AppShell({
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-navy-900/90">
+        <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur dark:border-navy-700/80 dark:bg-navy-900/95">
+          <div className="civic-topbar-strip h-1 w-full" />
           <div className="flex items-center justify-between px-4 sm:px-6 py-3 gap-4">
             <div className="flex items-center gap-3 min-w-0">
               <button

@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ShieldAlert, ArrowRight, CheckCircle2, Copy } from "lucide-react";
+import { ArrowRight, CheckCircle2, Copy } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -40,20 +41,19 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-navy-950 p-4">
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-electric-500 to-cyanbrand-500 text-white shadow">
-              <ShieldAlert className="h-5 w-5" />
-            </div>
-            <span className="text-xl font-bold text-navy-900 dark:text-white">ExpireAlert AI</span>
-          </Link>
-          <h1 className="text-2xl font-bold tracking-tight">Create your vault</h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400">
-            Start managing documents, expiries, and recurring payments securely.
-          </p>
-        </div>
+    <div className="min-h-screen flex flex-col bg-[#F4F6FA] dark:bg-navy-950">
+      <div className="civic-topbar-strip h-1.5 w-full" />
+      <div className="flex-1 flex items-center justify-center p-4">
+        <div className="w-full max-w-md space-y-6">
+          <div className="text-center space-y-2">
+            <Link href="/" className="inline-flex justify-center">
+              <BrandLogo size="lg" showSubtitle />
+            </Link>
+            <h1 className="text-2xl font-bold tracking-tight">Create your vault</h1>
+            <p className="text-sm text-slate-500 dark:text-slate-400">
+              Start managing documents, expiries, and recurring payments securely.
+            </p>
+          </div>
 
         <div className="card-surface p-6">
           {recoveryCode ? (
@@ -167,6 +167,7 @@ export default function RegisterPage() {
             Sign in
           </Link>
         </p>
+        </div>
       </div>
     </div>
   );

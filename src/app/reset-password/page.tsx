@@ -3,7 +3,8 @@
 import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import { ShieldAlert, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -111,20 +112,20 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-navy-950 p-4">
-      <div className="w-full max-w-md space-y-6">
-        <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-electric-500 to-cyanbrand-500 text-white">
-              <ShieldAlert className="h-5 w-5" />
-            </div>
-            <span className="text-xl font-bold">ExpireAlert AI</span>
-          </Link>
-          <h1 className="text-2xl font-bold">Complete Password Reset</h1>
+    <div className="min-h-screen flex flex-col bg-[#F4F6FA] dark:bg-navy-950">
+      <div className="civic-topbar-strip h-1.5 w-full" />
+      <div className="flex-1 flex items-center justify-center p-4">
+        <div className="w-full max-w-md space-y-6">
+          <div className="text-center space-y-2">
+            <Link href="/" className="inline-flex justify-center">
+              <BrandLogo size="lg" showSubtitle />
+            </Link>
+            <h1 className="text-2xl font-bold">Complete Password Reset</h1>
+          </div>
+          <Suspense fallback={<div className="card-surface p-6 text-sm">Loading...</div>}>
+            <ResetPasswordForm />
+          </Suspense>
         </div>
-        <Suspense fallback={<div className="card-surface p-6 text-sm">Loading...</div>}>
-          <ResetPasswordForm />
-        </Suspense>
       </div>
     </div>
   );
