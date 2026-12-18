@@ -10,23 +10,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Jet & Charcoal Black surfaces
+        // Warm Cream & Soft Espresso-Taupe dark-mode fallback tokens
         navy: {
-          950: "#0B0B0C",
-          900: "#141416",
-          800: "#1F1F23",
-          700: "#2E2E34",
+          950: "#241E18",
+          900: "#2F2720",
+          800: "#3B3128",
+          700: "#52453A",
         },
-        // Espresso / Ink Black primary accents on Cream/White
+        // Primary Warm Sand-Bronze accent (no harsh black)
         electric: {
-          400: "#D6C7B2",
-          500: "#18181B",
-          600: "#27272A",
+          400: "#C7B299",
+          500: "#7D6449",
+          600: "#67513A",
         },
-        // Warm Champagne Cream accents
+        // Soft Champagne Cream accent
         cyanbrand: {
-          400: "#EDE4D5",
-          500: "#C8B394",
+          400: "#F4EDE2",
+          500: "#B89F7D",
         },
       },
       fontFamily: {

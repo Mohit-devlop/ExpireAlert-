@@ -4,26 +4,26 @@
 
 @layer base {
   body {
-    @apply bg-[#F6F1E7] text-[#141416] antialiased dark:bg-navy-950 dark:text-[#F7F4EE];
+    @apply bg-[#FCFBF8] text-[#2F2720] antialiased dark:bg-navy-950 dark:text-[#FAF7F2];
   }
 }
 
 .civic-topbar-strip {
-  background: linear-gradient(90deg, #141416 0%, #c8b394 35%, #faf7f2 65%, #141416 100%);
+  background: linear-gradient(90deg, #e8dcc8 0%, #c8b394 35%, #ffffff 68%, #dfd1ba 100%);
 }
 
 .card-surface {
-  @apply rounded-xl border border-[#E6DDD0] bg-[#FFFFFF] shadow-sm dark:border-navy-700 dark:bg-navy-900;
+  @apply rounded-xl border border-[#EAE1D3] bg-[#FFFFFF] shadow-sm dark:border-navy-700 dark:bg-navy-900;
 }
 
 .input-field {
-  @apply w-full rounded-lg border border-[#D8CEBE] bg-[#FCFAF6] px-3.5 py-2 text-sm text-[#141416] placeholder:text-stone-400 focus:border-[#141416] focus:outline-none focus:ring-2 focus:ring-[#141416]/15 dark:border-navy-700 dark:bg-navy-800 dark:text-[#F7F4EE] dark:placeholder:text-stone-500 dark:focus:border-[#E8DEC8];
+  @apply w-full rounded-lg border border-[#DDD2C1] bg-[#FDFBF7] px-3.5 py-2 text-sm text-[#2F2720] placeholder:text-stone-400 focus:border-[#9E8466] focus:outline-none focus:ring-2 focus:ring-[#C8B394]/30 dark:border-navy-700 dark:bg-navy-800 dark:text-[#FAF7F2] dark:placeholder:text-stone-400;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#141416] px-4 py-2 text-sm font-semibold text-[#FAF7F2] shadow-sm transition hover:bg-[#27272A] focus:outline-none focus:ring-2 focus:ring-[#141416]/30 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#F3ECE1] dark:text-[#141416] dark:hover:bg-[#E5DAC8];
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#7D6449] px-4 py-2 text-sm font-semibold text-[#FFFDF9] shadow-sm transition hover:bg-[#67513A] focus:outline-none focus:ring-2 focus:ring-[#B89F7D]/40 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#EFE6D7] dark:text-[#2F2720] dark:hover:bg-[#E2D4BE];
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#DDD3C3] bg-[#FCF9F3] px-4 py-2 text-sm font-medium text-[#141416] transition hover:bg-[#EFE7DA] focus:outline-none focus:ring-2 focus:ring-[#C8B394]/40 dark:border-navy-700 dark:bg-navy-800 dark:text-[#F3ECE1] dark:hover:bg-navy-700;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2D7C6] bg-[#F7F1E6] px-4 py-2 text-sm font-medium text-[#3B3128] transition hover:bg-[#EDE3D2] focus:outline-none focus:ring-2 focus:ring-[#C8B394]/40 dark:border-navy-700 dark:bg-navy-800 dark:text-[#F4EDE2] dark:hover:bg-navy-700;
 }

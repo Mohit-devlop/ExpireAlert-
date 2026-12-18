@@ -8,7 +8,7 @@ export function CategoryDonutChart({
   data: Array<{ name: string; value: number }>;
 }) {
   const total = data.reduce((acc, d) => acc + d.value, 0);
-  const colors = ["#141416", "#C8B394", "#57534E"];
+  const colors = ["#7D6449", "#C8B394", "#A89378"];
   const radius = 52;
   const circumference = 2 * Math.PI * radius;
 
@@ -89,7 +89,7 @@ export function MonthlyBarChart({
     <div className="space-y-4">
       <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-[#141416] dark:bg-[#F3ECE1]" /> Document Expiries
+          <span className="h-2.5 w-2.5 rounded-sm bg-[#7D6449] dark:bg-[#F3ECE1]" /> Document Expiries
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-sm bg-[#C8B394]" /> Payment Deadlines
@@ -104,7 +104,7 @@ export function MonthlyBarChart({
               <div className="flex items-end gap-1.5 h-28 w-full justify-center">
                 <div
                   title={`${item.documents} document expiries`}
-                  className="w-3.5 rounded-t bg-[#141416] dark:bg-[#F3ECE1] transition-all"
+                  className="w-3.5 rounded-t bg-[#7D6449] dark:bg-[#F3ECE1] transition-all"
                   style={{ height: `${Math.max(item.documents > 0 ? 12 : 4, docH)}%` }}
                 />
                 <div
