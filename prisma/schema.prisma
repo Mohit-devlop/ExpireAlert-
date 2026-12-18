@@ -1,0 +1,429 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String   @id @default(cuid())
+  email               String   @unique
+  passwordHash        String
+  role                String   @default("USER") // USER, ADMIN
+  isActive            Boolean  @default(true)
+  recoveryCodeHash    String?
+  lastLoginAt         DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  profile             Profile?
+  sessions            Session[]
+  passwordResets      PasswordResetToken[]
+  workspaceMembers    WorkspaceMember[]
+  ownedWorkspaces     Workspace[]           @relation("WorkspaceOwner")
+  documents           Document[]
+  reminderPreferences ReminderPreference[]
+  notifications       Notification[]
+  recurringPayments   RecurringPayment[]
+  auditLogs           AuditLog[]
+  expiryEvents        ExpiryEvent[]
+
+  @@map("users")
+}
+
+model Profile {
+  id                 String   @id @default(cuid())
+  userId             String   @unique
+  fullName           String
+  phone              String?
+  preferredLanguage  String   @default("en") // en, hi, gu
+  timezone           String   @default("Asia/Kolkata")
+  theme              String   @default("system") // light, dark, system
+  whatsappConsent    Boolean  @default(false)
+  whatsappConsentAt  DateTime?
+  pushConsent        Boolean  @default(false)
+  emailConsent       Boolean  @default(true)
+  avatarUrl          String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  userId     String
+  tokenHash  String   @unique
+  userAgent  String?
+  ipAddress  String?
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
+}
+
+model Workspace {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // PERSONAL, FAMILY, BUSINESS
+  description String?
+  ownerId     String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner             User               @relation("WorkspaceOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  members           WorkspaceMember[]
+  familyMembers     FamilyMember[]
+  employees         Employee[]
+  documents         Document[]
+  expiryEvents      ExpiryEvent[]
+  recurringPayments RecurringPayment[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+
+  @@index([ownerId])
+  @@index([type])
+  @@map("workspaces")
+}
+
+model WorkspaceMember {
+  id          String   @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        String   @default("MEMBER") // OWNER, ADMIN, MEMBER
+  joinedAt    DateTime @default(now())
+
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+  @@map("workspace_members")
+}
+
+model FamilyMember {
+  id            String   @id @default(cuid())
+  workspaceId   String
+  fullName      String
+  relationship  String   // Self, Spouse, Child, Parent, Sibling, Other
+  email         String?
+  phone         String?
+  dateOfBirth   DateTime?
+  notes         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  workspace     Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  documents     Document[]
+  renewalTasks  RenewalTask[]
+
+  @@index([workspaceId])
+  @@map("family_members")
+}
+
+model Employee {
+  id             String   @id @default(cuid())
+  workspaceId    String
+  fullName       String
+  employeeCode   String?
+  department     String?
+  branch         String   @default("Head Office")
+  designation    String?
+  email          String?
+  phone          String?
+  status         String   @default("ACTIVE") // ACTIVE, INACTIVE
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  workspace      Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  documents      Document[]
+  renewalTasks   RenewalTask[]
+
+  @@index([workspaceId])
+  @@index([branch])
+  @@map("employees")
+}
+
+model DocumentCategory {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  groupType   String   // PERSONAL, BUSINESS, FINANCIAL
+  description String?
+  hasDefaultExpiry Boolean @default(true)
+  createdAt   DateTime @default(now())
+
+  documents   Document[]
+
+  @@index([groupType])
+  @@map("document_categories")
+}
+
+model Document {
+  id                 String    @id @default(cuid())
+  workspaceId        String
+  userId             String
+  categoryId         String?
+  categoryGroup      String    // PERSONAL, BUSINESS, FINANCIAL
+  documentType       String    // e.g., Passport, Driving Licence, FSSAI Licence, FD Maturity
+  title              String
+  holderName         String
+  documentNumber     String?
+  issuingAuthority   String?
+  issueDate          DateTime?
+  dateType           String    @default("EXPIRY_DATE") // EXPIRY_DATE, RENEWAL_DATE, MATURITY_DATE, INSPECTION_DATE, PAYMENT_DUE_DATE, REVIEW_DATE, PERMANENT_RECORD
+  expiryDate         DateTime?
+  isPermanent        Boolean   @default(false)
+  branch             String?
+  amount             Float?    // For FD/RD/Insurance/Financial docs
+  currency           String    @default("INR")
+  notes              String?
+  fileName           String?
+  fileMimeType       String?
+  fileSize           Int?
+  storageKey         String?   // Encrypted storage path or S3 object key
+  storageProvider    String    @default("LOCAL_ENCRYPTED") // LOCAL_ENCRYPTED, AWS_S3
+  encryptionIv       String?
+  encryptionTag      String?
+  ocrStatus          String    @default("NONE") // NONE, COMPLETED, MANUAL_REQUIRED, FAILED
+  ocrProvider        String?
+  ocrRawText         String?
+  familyMemberId     String?
+  employeeId         String?
+  reminderOffsets    String    @default("90,60,30,15,7,3,0") // Comma-separated days before expiry
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  deletedAt          DateTime?
+
+  workspace          Workspace               @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user               User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category           DocumentCategory?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  familyMember       FamilyMember?           @relation(fields: [familyMemberId], references: [id], onDelete: SetNull)
+  employee           Employee?               @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+  extractedFields    ExtractedDocumentField[]
+  expiryEvents       ExpiryEvent[]
+  renewalTasks       RenewalTask[]
+  notifications      Notification[]
+
+  @@index([workspaceId])
+  @@index([userId])
+  @@index([expiryDate])
+  @@index([categoryGroup])
+  @@map("documents")
+}
+
+model ExtractedDocumentField {
+  id          String   @id @default(cuid())
+  documentId  String
+  fieldName   String
+  fieldValue  String
+  confidence  Float    @default(0.0)
+  verified    Boolean  @default(false)
+  source      String   @default("OCR") // OCR, GEMINI, MANUAL
+  createdAt   DateTime @default(now())
+
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId])
+  @@map("extracted_document_fields")
+}
+
+model ExpiryEvent {
+  id             String    @id @default(cuid())
+  workspaceId    String
+  userId         String
+  documentId     String?
+  title          String
+  description    String?
+  eventType      String    // DOCUMENT_EXPIRY, RENEWAL_DEADLINE, FD_MATURITY, AUTOPAY, EMI, SUBSCRIPTION, CUSTOM
+  dateType       String    @default("EXPIRY_DATE")
+  eventDate      DateTime
+  reminderDays   String    @default("90,60,30,15,7,3,0")
+  status         String    @default("UPCOMING") // UPCOMING, COMPLETED, OVERDUE
+  completedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  workspace      Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  document       Document? @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+  @@index([eventDate])
+  @@index([status])
+  @@map("expiry_events")
+}
+
+model RenewalTask {
+  id                  String    @id @default(cuid())
+  documentId          String
+  assignedFamilyId    String?
+  assignedEmployeeId  String?
+  title               String
+  status              String    @default("NOT_STARTED") // NOT_STARTED, IN_PROGRESS, SUBMITTED, COMPLETED
+  priority            String    @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
+  checklistJson       String    @default("[]") // JSON array of {id, label, done}
+  officialUrl         String?
+  sourceName          String?
+  lastVerifiedDate    String?
+  notes               String?
+  dueDate             DateTime?
+  completedAt         DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  document            Document      @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  assignedFamily      FamilyMember? @relation(fields: [assignedFamilyId], references: [id], onDelete: SetNull)
+  assignedEmployee    Employee?     @relation(fields: [assignedEmployeeId], references: [id], onDelete: SetNull)
+
+  @@index([documentId])
+  @@index([status])
+  @@map("renewal_tasks")
+}
+
+model ReminderPreference {
+  id                 String   @id @default(cuid())
+  userId             String
+  inAppEnabled       Boolean  @default(true)
+  emailEnabled       Boolean  @default(true)
+  pushEnabled        Boolean  @default(false)
+  whatsappEnabled    Boolean  @default(false)
+  defaultDaysBefore  String   @default("90,60,30,15,7,3,0")
+  paymentDaysBefore  String   @default("7,3,1,0")
+  quietHoursStart    String?
+  quietHoursEnd      String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId])
+  @@map("reminder_preferences")
+}
+
+model Notification {
+  id              String    @id @default(cuid())
+  workspaceId     String
+  userId          String
+  documentId      String?
+  paymentId       String?
+  channel         String    // IN_APP, EMAIL, PUSH, WHATSAPP
+  title           String
+  message         String
+  triggerKey      String    // Deduplication key e.g. doc:<id>:offset:30:channel:IN_APP
+  deliveryStatus  String    @default("PENDING") // PENDING, DELIVERED, FAILED, NOT_CONFIGURED, CONSENT_REQUIRED
+  errorMessage    String?
+  attempts        Int       @default(0)
+  maxAttempts     Int       @default(3)
+  nextRetryAt     DateTime?
+  isRead          Boolean   @default(false)
+  readAt          DateTime?
+  sentAt          DateTime?
+  createdAt       DateTime  @default(now())
+
+  workspace       Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user            User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  document        Document?         @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  payment         RecurringPayment? @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@unique([triggerKey])
+  @@index([userId, isRead])
+  @@index([workspaceId])
+  @@index([deliveryStatus])
+  @@map("notifications")
+}
+
+model RecurringPayment {
+  id                 String    @id @default(cuid())
+  workspaceId        String
+  userId             String
+  name               String
+  category           String    // OTT, SUBSCRIPTION, INTERNET_MOBILE, ELECTRICITY, INSURANCE, LOAN_EMI, CREDIT_CARD, RENT, MEMBERSHIP, FASTAG, OTHER
+  amount             Float
+  currency           String    @default("INR")
+  frequency          String    // DAILY, WEEKLY, MONTHLY, QUARTERLY, HALF_YEARLY, YEARLY, CUSTOM
+  customIntervalDays Int?
+  nextPaymentDate    DateTime
+  paymentMethod      String    // UPI Mandate, Bank Auto-Debit, Card Tokenized Reference, NetBanking, Manual
+  autoPayEnabled     Boolean   @default(false)
+  mandateNote        String?   // Reminder/tracking note only; never stores PIN/CVV/OTP/PAN
+  cancellationDate   DateTime?
+  reminderOffsets    String    @default("7,3,1,0")
+  status             String    @default("ACTIVE") // ACTIVE, PAUSED, CANCELLED, OVERDUE
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  workspace          Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user               User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  history            PaymentHistory[]
+  notifications      Notification[]
+
+  @@index([workspaceId])
+  @@index([nextPaymentDate])
+  @@index([status])
+  @@map("recurring_payments")
+}
+
+model PaymentHistory {
+  id                  String   @id @default(cuid())
+  recurringPaymentId  String
+  amount              Float
+  currency            String   @default("INR")
+  paidDate            DateTime @default(now())
+  dueDate             DateTime
+  paymentMethod       String
+  status              String   @default("PAID") // PAID, MISSED, SKIPPED
+  referenceNote       String?
+  recordedBy          String
+  createdAt           DateTime @default(now())
+
+  recurringPayment    RecurringPayment @relation(fields: [recurringPaymentId], references: [id], onDelete: Cascade)
+
+  @@index([recurringPaymentId])
+  @@index([paidDate])
+  @@map("payment_history")
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  workspaceId String?
+  userId      String?
+  action      String   // AUTH_LOGIN, DOC_UPLOAD, DOC_VIEW, DOC_DELETE, PAYMENT_PAID, WORKSPACE_INVITE, etc.
+  entityType  String
+  entityId    String?
+  ipAddress   String?
+  userAgent   String?
+  detailsJson String?
+  createdAt   DateTime @default(now())
+
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id], onDelete: SetNull)
+  user        User?      @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([workspaceId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
