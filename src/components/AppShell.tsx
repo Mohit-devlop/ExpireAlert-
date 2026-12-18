@@ -211,8 +211,8 @@ export function AppShell({
                     onClick={() => setMobileOpen(false)}
                     className={`flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium transition ${
                       active
-                        ? "bg-electric-500 text-white shadow-sm"
-                        : "text-slate-300 hover:bg-white/5 hover:text-white"
+                        ? "bg-[#F3ECE1] text-[#141416] font-semibold shadow-sm"
+                        : "text-stone-300 hover:bg-white/10 hover:text-white"
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
@@ -220,7 +220,7 @@ export function AppShell({
                       {item.label}
                     </span>
                     {item.href === "/notifications" && (session?.unreadNotifications || 0) > 0 && (
-                      <span className="rounded-full bg-cyanbrand-500 px-1.5 py-0.5 text-[10px] font-bold text-navy-950">
+                      <span className="rounded-full bg-[#D8C8B0] px-1.5 py-0.5 text-[10px] font-bold text-[#141416]">
                         {session?.unreadNotifications}
                       </span>
                     )}
@@ -252,7 +252,7 @@ export function AppShell({
   );
 
   return (
-    <div className="min-h-screen flex bg-slate-50 dark:bg-navy-950">
+    <div className="min-h-screen flex bg-[#F6F1E7] dark:bg-navy-950">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-64 shrink-0 border-r border-slate-200 dark:border-slate-800 sticky top-0 h-screen">
         {sidebarContent}

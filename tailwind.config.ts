@@ -10,23 +10,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Primary Official Deep Peacock Emerald-Teal surfaces
+        // Jet & Charcoal Black surfaces
         navy: {
-          950: "#031D17",
-          900: "#063329",
-          800: "#0B4639",
-          700: "#135D4D",
+          950: "#0B0B0C",
+          900: "#141416",
+          800: "#1F1F23",
+          700: "#2E2E34",
         },
-        // Primary Saffron-Terracotta action color
+        // Espresso / Ink Black primary accents on Cream/White
         electric: {
-          400: "#FB923C",
-          500: "#EA580C",
-          600: "#C2410C",
+          400: "#D6C7B2",
+          500: "#18181B",
+          600: "#27272A",
         },
-        // Secondary Jade-Teal accent
+        // Warm Champagne Cream accents
         cyanbrand: {
-          400: "#2DD4BF",
-          500: "#0D9488",
+          400: "#EDE4D5",
+          500: "#C8B394",
         },
       },
       fontFamily: {

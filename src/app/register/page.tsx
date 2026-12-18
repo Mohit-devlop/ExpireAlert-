@@ -41,7 +41,7 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F4F6FA] dark:bg-navy-950">
+    <div className="min-h-screen flex flex-col bg-[#F6F1E7] dark:bg-navy-950">
       <div className="civic-topbar-strip h-1.5 w-full" />
       <div className="flex-1 flex items-center justify-center p-4">
         <div className="w-full max-w-md space-y-6">
