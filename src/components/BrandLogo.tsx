@@ -7,7 +7,7 @@ interface BrandLogoProps {
 }
 
 /**
- * 100% original ExpireAlert AI civic-vault emblem.
+ * 100% original ExpireAlert AI civic-vault emblem in Deep Emerald-Teal & Saffron.
  * Uses geometric shield + document + verification crest geometry with no real government marks.
  */
 export function BrandLogo({
@@ -30,8 +30,8 @@ export function BrandLogo({
         {/* Outer Civic Octagon Shield */}
         <path
           d="M24 3L40 9.5V22.5C40 33.2 33.1 41.6 24 45C14.9 41.6 8 33.2 8 22.5V9.5L24 3Z"
-          fill="#0A224E"
-          stroke="#F59E0B"
+          fill="#063329"
+          stroke="#EA580C"
           strokeWidth="2.4"
         />
         {/* Inner White Document Card */}
@@ -42,10 +42,10 @@ export function BrandLogo({
         {/* Document Fold */}
         <path d="M26.5 13.5V18H31L26.5 13.5Z" fill="#CBD5E1" />
         {/* Document Lines */}
-        <rect x="20" y="20.5" width="8" height="1.8" rx="0.9" fill="#0A224E" />
+        <rect x="20" y="20.5" width="8" height="1.8" rx="0.9" fill="#063329" />
         <rect x="20" y="24" width="5.5" height="1.8" rx="0.9" fill="#64748B" />
-        {/* Emerald Verified Seal Badge */}
-        <circle cx="29.5" cy="30" r="6" fill="#059669" stroke="#FFFFFF" strokeWidth="1.6" />
+        {/* Teal Verified Seal Badge */}
+        <circle cx="29.5" cy="30" r="6" fill="#0D9488" stroke="#FFFFFF" strokeWidth="1.6" />
         <path
           d="M27.2 30L28.8 31.6L32 28.4"
           stroke="#FFFFFF"
@@ -53,8 +53,8 @@ export function BrandLogo({
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        {/* Top Amber Alert Beacon */}
-        <circle cx="24" cy="8.2" r="2.1" fill="#F59E0B" />
+        {/* Top Saffron Alert Beacon */}
+        <circle cx="24" cy="8.2" r="2.2" fill="#FB923C" />
       </svg>
 
       <div className="leading-tight">
@@ -64,12 +64,12 @@ export function BrandLogo({
           }`}
         >
           ExpireAlert{" "}
-          <span className="text-amber-500">AI</span>
+          <span className="text-electric-500">AI</span>
         </div>
         {showSubtitle && (
           <div
             className={`text-[10px] font-semibold uppercase tracking-widest ${
-              variant === "light" ? "text-amber-300" : "text-emerald-700 dark:text-amber-400"
+              variant === "light" ? "text-cyanbrand-400" : "text-cyanbrand-500 dark:text-cyanbrand-400"
             }`}
           >
             Digital Compliance Vault

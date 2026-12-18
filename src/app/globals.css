@@ -4,26 +4,26 @@
 
 @layer base {
   body {
-    @apply bg-[#F4F6FA] text-slate-900 antialiased dark:bg-navy-950 dark:text-slate-100;
+    @apply bg-[#F7F6F2] text-slate-900 antialiased dark:bg-navy-950 dark:text-slate-100;
   }
 }
 
 .civic-topbar-strip {
-  background: linear-gradient(90deg, #d97706 0%, #f59e0b 32%, #1d4ed8 50%, #059669 100%);
+  background: linear-gradient(90deg, #ea580c 0%, #f59e0b 35%, #0d9488 68%, #063329 100%);
 }
 
 .card-surface {
-  @apply rounded-xl border border-slate-200 bg-white shadow-sm dark:border-navy-700/80 dark:bg-navy-900;
+  @apply rounded-xl border border-stone-200/90 bg-white shadow-sm dark:border-navy-700/80 dark:bg-navy-900;
 }
 
 .input-field {
-  @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-electric-500 focus:outline-none focus:ring-2 focus:ring-electric-500/20 dark:border-navy-700 dark:bg-navy-800 dark:text-slate-100 dark:placeholder:text-slate-500;
+  @apply w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-electric-500 focus:outline-none focus:ring-2 focus:ring-electric-500/20 dark:border-navy-700 dark:bg-navy-800 dark:text-slate-100 dark:placeholder:text-slate-500;
 }
 
 .btn-primary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-electric-600 focus:outline-none focus:ring-2 focus:ring-electric-500/40 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-electric-500 dark:hover:bg-electric-400;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-electric-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-electric-600 focus:outline-none focus:ring-2 focus:ring-electric-500/40 disabled:cursor-not-allowed disabled:opacity-60;
 }
 
 .btn-secondary {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 dark:border-navy-700 dark:bg-navy-800 dark:text-slate-200 dark:hover:bg-navy-700;
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 transition hover:bg-stone-100 focus:outline-none focus:ring-2 focus:ring-stone-300 dark:border-navy-700 dark:bg-navy-800 dark:text-slate-200 dark:hover:bg-navy-700;
 }
